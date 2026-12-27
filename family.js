@@ -1,4 +1,4 @@
-/* Kuniyil House: the family's details. This is the only file you edit to change a name or add a photo.
+/* Kuniyil Family: the family's details. This is the only file you edit to change a name or add a photo.
    id    page address, first generation only
    n     official name   s  husband or wife      a  home names: never shown, they only help the search
    yrs   years, for couples who have passed away
@@ -16,7 +16,7 @@ const FAMILY = [
     { n: 'Satheesan', s: 'Sangeetha', k: [{ n: 'Aswin' }] }] },
   { id: 'balakrishnan', n: 'P.K. Balakrishnan Nair', s: 'Ambujakshi Amma', a: 'Kuttan', p: 'balakrishnan', k: [
     { n: 'Beena', s: 'Kuttisankaran', a: 'Mukundan', k: [{ n: 'Anjali', s: 'Shijith' }, { n: 'Praveen', s: 'Sreejitha' }] },
-    { n: 'Anil Kumar', s: 'Deepa', p: 'anil', y: 60, k: [{ n: 'Hari Govind' }, { n: 'Nanda Gopal' }] }] },
+    { n: 'Anil Kumar', s: 'Deepa', p: 'anil', y: 60, k: [{ n: 'Harigovind', a: 'Hari Govind' }, { n: 'Nandagopal', a: 'Nanda Gopal' }] }] },
   { id: 'gopalakrishnan', n: 'P.K. Gopalakrishnan', s: 'Baby Amma', a: 'Gopi', p: 'gopalakrishnan', k: [
     { n: 'Jayakrishnan', s: 'Lola', p: 'jayakrishnan', k: [{ n: 'Karthik' }, { n: 'Krishav' }] },
     { n: 'Harikrishnan', s: 'Jisha', a: 'Harish', p: 'harish', k: [{ n: 'Drisya Harish' }, { n: 'Devesh Harish' }] }] },

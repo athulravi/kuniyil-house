@@ -23,16 +23,17 @@ const tile = f => `<a class="tile" href="#${f.id}"><img src="photos/${f.p}-s.web
 
 const home = () => `
 <section class="hero">
-  <h1>Kuniyil House</h1>
+  <h1>Kuniyil Family</h1>
   <button class="art" data-p="founders" aria-label="Enlarge the portrait"><img src="photos/founders.webp" width="864" height="1152" alt="Painted portrait of P.N. Padmanabhan Nair and P.K. Karthiayani Amma" fetchpriority="high"></button>
   <div class="say">
     <div class="pair"><div><b>P.N. Padmanabhan Nair</b><span>1905 to 1981</span></div><div><b>P.K. Karthiayani Amma</b><span>1916 to 1984</span></div></div>
-    <p>Eight children, and a family of ${total} that began with these two.</p>
+    <p>The family story begins here</p>
     <div class="act"><a class="btn" href="#tree">See the tree</a><button class="btn ghost" data-find>Find someone</button></div>
   </div>
+  <a class="down" href="#tree">Scroll down<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
 </section>
 <section class="grove band" id="s-tree"><div class="wrap">
-  <h2>Their eight children</h2>
+  <h2>Blessed with eight children</h2>
   <div class="stem"><svg class="limbs" aria-hidden="true"></svg><span class="seed">${seed}</span><ul class="eight">${FAMILY.map(f => `<li>${tile(f)}</li>`).join('')}</ul></div>
 </div></section>
 <section class="wall band" id="s-photos"><div class="wrap"><h2>Photos</h2><div class="mason">${FAMILY.flatMap(flat).filter(x => x.p).map(x => { const [w, h] = SIZE[x.p]; return `<button data-p="${x.p}" data-all aria-label="Enlarge photo of ${esc(both(x))}"><img src="photos/${x.p}-w.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></button>`; }).join('')}</div></div></section>
@@ -151,7 +152,7 @@ const route = () => {
     const changed = key !== last; cur = f;
     if (changed) {
       if (last) seen[last] = scrollY;
-      app.innerHTML = f ? family(f) : home(); document.title = (f ? both(f) + ' | ' : '') + 'Kuniyil House'; last = key;
+      app.innerHTML = f ? family(f) : home(); document.title = (f ? both(f) + ' | ' : '') + 'Kuniyil Family'; last = key;
       tree.disconnect(); wallRO.disconnect();
       const t = app.querySelector('.stem,.tree'); if (t) tree.observe(t);
       const m = app.querySelector('.mason'); if (m) { fitWall(); wallRO.observe(m); }
