@@ -1,4 +1,4 @@
-/* Kuniyil Family. One type family (Anek, drawn for Indian scripts), white pages, one maroon line that joins everyone. No textures, no ornament. */
+/* Kuniyil Family. One type family (Anek, drawn for Indian scripts), white pages, one maroon line that joins everyone. No textures, no ornament, except the wooden frames on the remembrance page. */
 :root{
   color-scheme:light;
   --white:#ffffff;--mist:#f6f2ef;--rule:#e4dbd5;--ink:#26170f;--soft:#6c574b;
@@ -95,13 +95,23 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card.text{border:1.5px solid var(--rule);border-radius:var(--r);padding:16px 18px 14px}.card.text .plate{padding:0}
 .kids>li{position:relative;padding:40px 0 0 34px}
 .kids .kids>li{padding:28px 0 0 30px}
-.hit::after{content:"";position:absolute;inset:-8px;border:3px solid var(--line);border-radius:18px;pointer-events:none}
 
 .more{background:var(--mist);padding:56px 0 calc(104px + env(safe-area-inset-bottom,0px))}
 .more h2{padding:0 var(--gr) 0 var(--gl)}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gl);padding:24px var(--gr) 8px var(--gl);scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail li{flex:0 0 212px;scroll-snap-align:start}
+
+/* remembrance page */
+.memory{background:var(--mist);min-height:100vh;padding:calc(40px + env(safe-area-inset-top,0px)) var(--gr) calc(112px + env(safe-area-inset-bottom,0px)) var(--gl)}
+.memory h1{text-align:center;font-size:clamp(32px,9.4vw,60px);line-height:1.35;letter-spacing:0}
+.memory ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px;margin-top:28px}
+.memory .two{grid-column:span 2}.memory figure{margin:0}
+.wood{border:18px solid;border-image:url(photos/pranamam/frame.webp) 60 stretch;filter:drop-shadow(0 10px 10px var(--shade)) drop-shadow(0 2px 2px var(--shade))}
+.wood img{width:100%;aspect-ratio:4/5;object-fit:cover}.two .wood img{aspect-ratio:8/5}
+.memory figcaption{text-align:center;margin-top:14px;line-height:1.25}
+.memory figcaption b{display:block;font-weight:650;font-size:clamp(17px,4.8vw,19px);letter-spacing:-.01em;text-wrap:balance}
+.memory .two figcaption{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
 
 /* photo viewer and search */
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--night);color:var(--on-umber)}
@@ -116,15 +126,6 @@ dialog::backdrop{background:var(--night)}
 .pg{position:absolute;inset:auto 0 calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:24px;pointer-events:none;font-size:17px}
 .pg button{pointer-events:auto;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--umber)}
 .pg button:disabled{background:none;color:var(--umber-2);cursor:default}
-#find{background:var(--white);color:var(--ink)}#find .x{background:var(--mist)}
-#find form{height:100%;max-width:680px;margin:auto;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gr) 0 var(--gl)}
-#find label{font-weight:650;font-size:28px;line-height:48px;letter-spacing:-.02em;margin-bottom:12px}
-#q{width:100%;min-height:56px;font:400 20px/1.2 var(--font);padding:4px 20px 0;color:var(--ink);background:var(--mist);border:1.5px solid var(--rule);border-radius:28px;-webkit-appearance:none;appearance:none}
-#q::placeholder{color:var(--soft)}
-#hits{flex:1;overflow-y:auto;margin-top:12px;padding-bottom:32px}
-#hits a{display:block;padding:14px 0 11px;text-decoration:none;border-bottom:1px solid var(--rule)}
-#hits b{display:block;font-weight:600;font-size:20px;line-height:1.25}#hits span{color:var(--soft);font-size:17px;line-height:1.35;display:block}
-#hits p{padding:16px 0}
 
 ::view-transition-group(*){animation-duration:.4s;animation-timing-function:var(--out)}
 @media(hover:hover){.tile img,.mason img{transition:opacity .2s}.tile:hover img,.mason button:hover img{opacity:.88}.tile:hover b{color:var(--line)}.btn:hover{background:var(--on-umber-2)}.btn.ghost:hover{background:var(--umber-2)}.bar a:hover,.bar button:hover{color:var(--ink)}}
@@ -152,6 +153,7 @@ dialog::backdrop{background:var(--night)}
   .tree>.kids,.main{max-width:620px}
 }
 @media(min-width:960px){
+  .memory{padding-block:72px 112px}.memory ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 32px;margin-top:48px}.memory figcaption b{font-size:20px}.memory li:not(.two) .wood img{aspect-ratio:7/10}
   .bar{inset:0 0 auto;display:flex;align-items:center;gap:8px;padding-block:0;border:0;border-bottom:1px solid var(--rule)}
   .bar .name{display:block;margin-right:auto;font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--ink);min-height:0}
   .bar a:not(.name),.bar button{flex-direction:row;gap:8px;min-height:64px;padding:2px 14px 0;font-size:17px}

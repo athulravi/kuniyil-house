@@ -1,6 +1,6 @@
 {
 const $ = q => document.querySelector(q);
-const app = $('#app'), view = $('#view'), find = $('#find'), pics = $('#pics');
+const app = $('#app'), view = $('#view'), pics = $('#pics');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const wide = matchMedia('(min-width:960px)');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -28,7 +28,7 @@ const home = () => `
   <div class="say">
     <div class="pair"><div><b>P.N. Padmanabhan Nair</b><span>1905 to 1981</span></div><div><b>P.K. Karthiayani Amma</b><span>1916 to 1984</span></div></div>
     <p>The family story begins here</p>
-    <div class="act"><a class="btn" href="#tree">See the tree</a><button class="btn ghost" data-find>Find someone</button></div>
+    <div class="act"><a class="btn" href="#tree">See the tree</a><a class="btn ghost" href="#pranamam" lang="ml">പ്രണാമങ്ങളോടെ</a></div>
   </div>
   <a class="down" href="#tree">Scroll down<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
 </section>
@@ -134,6 +134,8 @@ const warm = () => {
   app.querySelectorAll('img[loading="lazy"]').forEach(i => { if (!i.closest('.mason')) warmer.observe(i); });
   const m = app.querySelector('.mason'); if (m) warmer.observe(m);
 };
+/* In loving memory. The names and photos are in family.js. */
+const memory = () => `<section class="memory"><div class="wrap"><h1 lang="ml">പ്രണാമങ്ങളോടെ</h1><ul>${REMEMBERED.map(x => `<li${x.s ? ' class="two"' : ''}><figure><div class="wood"><img src="photos/pranamam/${x.p}.webp" alt="${esc(both(x))}" decoding="async"></div><figcaption>${[x.n, x.s].map((n, i) => n ? `<div><b>${n}</b></div>` : '').join('')}</figcaption></figure></li>`).join('')}</ul></div></section>`;
 /* Scroll positions, so Back returns to the same spot. */
 const seen = {}; let pop = false;
 history.scrollRestoration = 'manual';
@@ -142,17 +144,17 @@ let linked = false;
 document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { linked = true; setTimeout(() => { linked = false; }, 400); } }, true);
 addEventListener('popstate', () => { pop = !linked; });
 const tree = new ResizeObserver(() => { if (sized() !== drawn) { fitWall(); draw(); } });
-let cur = null, last = '', jump = null;
+let cur = null, last = '';
 const SPOT = { tree: '#s-tree', photos: '#s-photos' };
 const mark = h => document.querySelectorAll('.bar a').forEach(a => { const on = a.getAttribute('href') === '#' + h || (cur && a.getAttribute('href') === '#tree'); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 const route = () => {
-  const h = location.hash.slice(1) || 'home', f = FAMILY.find(x => x.id === h) || null, key = f ? h : 'home';
+  const h = location.hash.slice(1) || 'home', f = FAMILY.find(x => x.id === h) || null, key = f || h === 'pranamam' ? h : 'home';
   const back = pop; pop = false;
   const swap = () => {
     const changed = key !== last; cur = f;
     if (changed) {
       if (last) seen[last] = scrollY;
-      app.innerHTML = f ? family(f) : home(); document.title = (f ? both(f) + ' | ' : '') + 'Kuniyil Family'; last = key;
+      app.innerHTML = f ? family(f) : key === 'pranamam' ? memory() : home(); document.title = (f ? both(f) + ' | ' : key === 'pranamam' ? 'പ്രണാമങ്ങളോടെ | ' : '') + 'Kuniyil Family'; last = key;
       tree.disconnect(); wallRO.disconnect();
       const t = app.querySelector('.stem,.tree'); if (t) tree.observe(t);
       const m = app.querySelector('.mason'); if (m) { fitWall(); wallRO.observe(m); }
@@ -162,7 +164,6 @@ const route = () => {
     if (changed && back && seen[key] != null) scrollTo(0, seen[key]);
     else if (SPOT[h]) $(SPOT[h]).scrollIntoView({ behavior: changed || calm.matches ? 'auto' : 'smooth' });
     else if (changed) scrollTo(0, 0); else if (h === 'home') scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
-    if (jump) { const e = [...app.querySelectorAll('.card')].find(c => c.dataset.n === jump); jump = null; if (e) { e.scrollIntoView(); e.classList.add('hit'); setTimeout(() => e.classList.remove('hit'), 2600); } }
   };
   const from = last === 'home' && f && [...app.querySelectorAll('.eight .tile')].find(t => t.hash === '#' + h)?.querySelector('img');
   if (last && key !== last && document.startViewTransition && !calm.matches) {
@@ -193,22 +194,5 @@ $('#prev').onclick = () => go(at() - 1); $('#nxt').onclick = () => go(at() + 1);
 view.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at() + d); } });
 document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
 
-/* find someone */
-const index = [];
-FAMILY.forEach(f => { const add = (x, home, par, p) => {
-  const here = x === f || !alone(x) ? x.n : home, face = x.p || p;
-  index.push({ n: x.n, t: `${x.n} ${x.a || ''}`, d: x === f ? `With ${x.s}` : `Child of ${both(par)}`, f, c: here, p: face });
-  if (x.s) index.push({ n: x.s, t: `${x.s} ${x.a || ''}`, d: `With ${x.n}`, f, c: here, p: face });
-  (x.k || []).forEach(k => add(k, here, x, alone(k) ? face : null)); };
-  add(f, f.n); });
-index.sort((a, b) => a.n.localeCompare(b.n));
-const hits = () => {
-  const v = $('#q').value.trim().toLowerCase(), r = index.filter(p => p.t.toLowerCase().includes(v));
-  $('#hits').innerHTML = r.length ? r.map(p => `<li><a href="#${p.f.id}" data-c="${p.c}"><b>${p.n}</b><span>${esc(p.d)}${p.c === p.f.n ? '' : `, in the family of ${p.f.n}`}</span></a></li>`).join('') : '<li><p>No one by that name. Try the first few letters.</p></li>';
-};
-document.addEventListener('click', e => { if (e.target.closest('[data-find]')) { $('#q').value = ''; hits(); find.showModal(); $('#q').focus(); } });
-$('#q').oninput = hits;
-$('#find form').onsubmit = e => { e.preventDefault(); $('#hits a')?.click(); };
-$('#hits').onclick = e => { const a = e.target.closest('a'); if (!a) return; jump = a.dataset.c; find.close(); if (location.hash === a.hash) { e.preventDefault(); route(); } };
 route();
 }
