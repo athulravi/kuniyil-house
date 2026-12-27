@@ -26,6 +26,9 @@ main:focus-visible{outline:0}
 .btn.ghost{background:none;color:var(--on-umber);box-shadow:inset 0 0 0 1.5px var(--on-umber-2)}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+/* Malayalam words, drawn as shapes in index.html */
+svg.ml{display:inline-block;fill:currentColor;overflow:visible;max-width:100%}.btn svg.ml{max-width:calc(100% - 10px)}.ml-p{width:8.309em;height:0.819em;vertical-align:-0.208em}.ml-pr{width:8.039em;height:0.802em;vertical-align:-0.197em}.ml-k{width:5.069em;height:1.024em;vertical-align:-0.199em}
+
 /* bar: at the thumb on phones, across the top on laptops */
 .bar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-top:1px solid var(--rule);padding:2px var(--gr) calc(2px + env(safe-area-inset-bottom,0px)) var(--gl)}
 .bar .name{display:none}
@@ -78,7 +81,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .mason img{width:100%;height:auto}
 
 .foot{background:var(--umber);color:var(--on-umber);padding:56px var(--gr) calc(104px + env(safe-area-inset-bottom,0px)) var(--gl)}
-.foot .ml{font-weight:650;font-size:clamp(44px,13vw,88px);line-height:1.2}
+.foot .mal{font-weight:650;font-size:clamp(44px,13vw,88px);line-height:1.2}
 .foot ul{display:grid;margin-top:24px}
 .foot a{display:block;padding:13px 0 9px;border-top:1px solid var(--umber-2);text-decoration:none;color:var(--on-umber-2)}
 

@@ -28,7 +28,7 @@ const home = () => `
   <div class="say">
     <div class="pair"><div><b>P.N. Padmanabhan Nair</b><span>1905 to 1981</span></div><div><b>P.K. Karthiayani Amma</b><span>1916 to 1984</span></div></div>
     <p>The family story begins here</p>
-    <div class="act"><a class="btn" href="#tree">See the tree</a><a class="btn ghost" href="#pranamam" lang="ml">പ്രണാമങ്ങളോടെ</a></div>
+    <div class="act"><a class="btn" href="#tree">See the tree</a><a class="btn ghost" href="#pranamam" lang="ml" aria-label="പ്രണാമങ്ങളോടെ"><svg class="ml ml-p" aria-hidden="true"><use href="#ml-p"/></svg></a></div>
   </div>
   <a class="down" href="#family">Scroll down<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
 </section>
@@ -38,7 +38,7 @@ const home = () => `
   <div class="stem"><svg class="limbs" aria-hidden="true"></svg><span class="seed">${seed}</span><ul class="eight">${FAMILY.map(f => `<li>${tile(f)}</li>`).join('')}</ul></div>
 </div></section>
 <section class="wall band" id="s-photos"><div class="wrap"><h2>Photos</h2><div class="mason">${FAMILY.flatMap(flat).filter(x => x.p).map(x => { const [w, h] = SIZE[x.p]; return `<button data-p="${x.p}" data-all aria-label="Enlarge photo of ${esc(both(x))}"><img src="photos/${x.p}-w.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></button>`; }).join('')}</div></div></section>
-<footer class="foot"><div class="wrap"><p class="ml" lang="ml">കുനിയിൽ</p><ul>${FAMILY.map(f => `<li><a href="#${f.id}">${esc(both(f))}</a></li>`).join('')}</ul></div></footer>`;
+<footer class="foot"><div class="wrap"><p class="mal" lang="ml" role="img" aria-label="കുനിയിൽ"><svg class="ml ml-k" aria-hidden="true"><use href="#ml-k"/></svg></p><ul>${FAMILY.map(f => `<li><a href="#${f.id}">${esc(both(f))}</a></li>`).join('')}</ul></div></footer>`;
 
 const card = x => {
   const kids = (x.k || []).filter(alone);
@@ -136,7 +136,7 @@ const warm = () => {
   const m = app.querySelector('.mason'); if (m) warmer.observe(m);
 };
 /* In loving memory. The names and photos are in family.js. */
-const memory = () => `<section class="memory"><div class="wrap"><h1 lang="ml">പ്രണാമങ്ങളോടെ</h1><ul>${REMEMBERED.map(x => `<li${x.s ? ' class="two"' : ''}><figure><div class="wood"><img src="photos/pranamam/${x.p}.webp" alt="${esc(both(x))}" decoding="async"></div><figcaption>${[x.n, x.s].map((n, i) => n ? `<div><b>${n}</b></div>` : '').join('')}</figcaption></figure></li>`).join('')}</ul></div></section>`;
+const memory = () => `<section class="memory"><div class="wrap"><h1 lang="ml" aria-label="പ്രണാമങ്ങളോടെ"><svg class="ml ml-p" aria-hidden="true"><use href="#ml-p"/></svg></h1><ul>${REMEMBERED.map(x => `<li${x.s ? ' class="two"' : ''}><figure><div class="wood"><img src="photos/pranamam/${x.p}.webp" alt="${esc(both(x))}" decoding="async"></div><figcaption>${[x.n, x.s].map((n, i) => n ? `<div><b>${n}</b></div>` : '').join('')}</figcaption></figure></li>`).join('')}</ul></div></section>`;
 /* Scroll positions, so Back returns to the same spot. */
 const seen = {}; let pop = false;
 history.scrollRestoration = 'manual';
