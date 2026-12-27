@@ -30,10 +30,11 @@ const home = () => `
     <p>The family story begins here</p>
     <div class="act"><a class="btn" href="#tree">See the tree</a><a class="btn ghost" href="#pranamam" lang="ml">പ്രണാമങ്ങളോടെ</a></div>
   </div>
-  <a class="down" href="#tree">Scroll down<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  <a class="down" href="#family">Scroll down<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
 </section>
+<section class="group" id="s-family"><button data-p="family" aria-label="Enlarge the family photo"><img src="photos/family.webp" srcset="photos/family-m.webp 900w, photos/family.webp 1280w" sizes="(max-width:1159px) 100vw, 1160px" width="1280" height="720" alt="The Kuniyil family together outside the family house, with the painting of P.N. Padmanabhan Nair and P.K. Karthiayani Amma in front" decoding="async"></button></section>
 <section class="grove band" id="s-tree"><div class="wrap">
-  <h2>Blessed with eight children</h2>
+  <h2>Blessed with <b>eight</b> <span>children</span></h2>
   <div class="stem"><svg class="limbs" aria-hidden="true"></svg><span class="seed">${seed}</span><ul class="eight">${FAMILY.map(f => `<li>${tile(f)}</li>`).join('')}</ul></div>
 </div></section>
 <section class="wall band" id="s-photos"><div class="wrap"><h2>Photos</h2><div class="mason">${FAMILY.flatMap(flat).filter(x => x.p).map(x => { const [w, h] = SIZE[x.p]; return `<button data-p="${x.p}" data-all aria-label="Enlarge photo of ${esc(both(x))}"><img src="photos/${x.p}-w.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></button>`; }).join('')}</div></div></section>
@@ -145,7 +146,7 @@ document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) 
 addEventListener('popstate', () => { pop = !linked; });
 const tree = new ResizeObserver(() => { if (sized() !== drawn) { fitWall(); draw(); } });
 let cur = null, last = '';
-const SPOT = { tree: '#s-tree', photos: '#s-photos' };
+const SPOT = { family: '#s-family', tree: '#s-tree', photos: '#s-photos' };
 const mark = h => document.querySelectorAll('.bar a').forEach(a => { const on = a.getAttribute('href') === '#' + h || (cur && a.getAttribute('href') === '#tree'); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 const route = () => {
   const h = location.hash.slice(1) || 'home', f = FAMILY.find(x => x.id === h) || null, key = f || h === 'pranamam' ? h : 'home';
@@ -173,7 +174,7 @@ const route = () => {
 };
 addEventListener('hashchange', route);
 document.fonts?.ready.then(draw);
-document.addEventListener('click', e => { const a = e.target.closest('a[href="#tree"],a[href="#photos"]'); if (a && location.hash === a.getAttribute('href')) { e.preventDefault(); route(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#family"],a[href="#tree"],a[href="#photos"]'); if (a && location.hash === a.getAttribute('href')) { e.preventDefault(); route(); } });
 
 /* photo viewer */
 let set = [];
@@ -183,7 +184,7 @@ const count = () => { const i = at(); near(i); $('#pos').textContent = `${i + 1}
 const go = i => pics.scrollTo({ left: i * pics.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-p]'); if (!b) return;
-  set = b.dataset.p === 'founders' ? [FOUNDERS] : ('all' in b.dataset ? FAMILY.flatMap(flat) : flat(cur)).filter(x => x.p);
+  set = b.dataset.p === 'founders' ? [FOUNDERS] : b.dataset.p === 'family' ? [{ n: 'Kuniyil Family', p: 'family' }] : ('all' in b.dataset ? FAMILY.flatMap(flat) : flat(cur)).filter(x => x.p);
   pics.innerHTML = set.map(x => `<figure><img src="photos/${x.p}.webp" width="${SIZE[x.p][0]}" height="${SIZE[x.p][1]}" alt="" loading="lazy" decoding="async"><figcaption>${esc(both(x))}${kidsLine(x) ? `<span>${kidsLine(x)}</span>` : ''}</figcaption></figure>`).join('');
   view.showModal(); pics.scrollLeft = set.findIndex(x => x.p === b.dataset.p) * pics.clientWidth; count();
 });

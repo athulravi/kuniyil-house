@@ -64,6 +64,13 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tile b{display:block;font-weight:650;font-size:clamp(17px,4.9vw,20px);font-stretch:88%;line-height:1.15;letter-spacing:-.012em}
 .tile small{display:block;font-size:17px;line-height:1.3;color:var(--soft);margin-top:2px;font-stretch:92%}
 
+/* the whole family, straight after the opening screen */
+.group{background:var(--umber)}
+.group button{display:block;width:100%;max-width:1160px;margin-inline:auto}
+.group img{width:100%;height:auto}
+.grove h2{text-align:center;font-weight:500}.grove h2 b{font-weight:800}
+@media(max-width:619px){.grove h2{font-size:clamp(30px,9.2vw,40px)}.grove h2 span{display:block}}
+
 /* photos */
 .wall{background:var(--mist)}
 .mason{columns:2;column-gap:8px;margin-top:24px;content-visibility:auto;contain-intrinsic-block-size:auto var(--mh,2600px)}

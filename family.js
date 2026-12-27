@@ -11,7 +11,7 @@ const FAMILY = [
     { n: 'Rajalakshmi', s: 'Rajagopalan', a: 'Raji', p: 'rajalakshmi', y: 100, k: [
       { n: 'Reju', s: 'Preethi', a: 'Riju Raju', p: 'reju', y: 60, k: [{ n: 'Sriya R. Nair' }, { n: 'Srithik R.' }] },
       { n: 'Rajitha', s: 'Pratheesh', a: 'Rachitha', p: 'rajitha', y: 30, k: [{ n: 'Punnya' }] }] },
-    { n: 'Sudhakaran', s: 'Deepa', a: 'Sudha', k: [{ n: 'Gopika S. Nair', s: 'Anurag', k: [{ n: 'Adharv' }] }] },
+    { n: 'Sudhakaran', s: 'Deepa', a: 'Sudha', k: [{ n: 'Gopika S. Nair', s: 'Anurag', p: 'gopika', k: [{ n: 'Adharv' }] }] },
     { n: 'Vijayakrishnan', s: 'Chandini', a: 'Vijayan', p: 'vijayan', k: [{ n: 'Anupama' }] },
     { n: 'Satheesan', s: 'Sangeetha', k: [{ n: 'Aswin' }] }] },
   { id: 'balakrishnan', n: 'P.K. Balakrishnan Nair', s: 'Ambujakshi Amma', a: 'Kuttan', p: 'balakrishnan', k: [
@@ -42,9 +42,9 @@ const REMEMBERED = [
   { n: 'P. Raghavan Nair', s: 'P.K. Padmavathi Amma', p: 'padmavathi-raghavan' },
   { n: 'P.K. Balakrishnan Nair', p: 'balakrishnan' },
   { n: 'P.K. Gopalakrishnan', p: 'gopalakrishnan' },
-  { n: 'P.K. Purushothaman', s: 'Vilasini', p: 'purushothaman-vilasini' },
+  { n: 'P.K. Purushothaman', s: 'Vilasini C.M.', p: 'purushothaman-vilasini' },
   { n: 'Jayalakshmi', p: 'jayalakshmi' },
   { n: 'Balan Nair P.', p: 'balan-nair' },
 ];
 /* width and height of each full photo */
-const SIZE = {"anil": [960, 1280], "aswathy": [1152, 864], "athul": [588, 1280], "balakrishnan": [1400, 1050], "bhaskaran": [600, 364], "binish": [531, 1040], "brijesh": [1400, 1050], "founders": [864, 1152], "geethu": [720, 1280], "gopalakrishnan": [1170, 1112], "harish": [1400, 999], "jayakrishnan": [1152, 864], "lakshmi-devi": [1376, 1032], "namitha": [1400, 889], "namithesh": [787, 1400], "padmavathi": [1115, 896], "prabhakaran": [959, 623], "prabith": [791, 1400], "prasob": [900, 1033], "purushothaman": [1080, 1274], "rajalakshmi": [1005, 1293], "rajitha": [1117, 1400], "ratheesh": [720, 1280], "ravindranadhan": [720, 1280], "reju": [960, 1280], "vijayan": [739, 548]};
+const SIZE = {"family": [1280, 720], "gopika": [960, 1280], "anil": [960, 1280], "aswathy": [1152, 864], "athul": [588, 1280], "balakrishnan": [1400, 1050], "bhaskaran": [600, 364], "binish": [531, 1040], "brijesh": [1400, 1050], "founders": [864, 1152], "geethu": [720, 1280], "gopalakrishnan": [1170, 1112], "harish": [1400, 999], "jayakrishnan": [1152, 864], "lakshmi-devi": [1376, 1032], "namitha": [1400, 889], "namithesh": [787, 1400], "padmavathi": [1115, 896], "prabhakaran": [959, 623], "prabith": [791, 1400], "prasob": [900, 1033], "purushothaman": [1080, 1274], "rajalakshmi": [1005, 1293], "rajitha": [1117, 1400], "ratheesh": [720, 1280], "ravindranadhan": [720, 1280], "reju": [960, 1280], "vijayan": [739, 548]};
